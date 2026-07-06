@@ -1,0 +1,45 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15
+    container_name: tpch_postgres
+    environment:
+      POSTGRES_USER: tpch
+      POSTGRES_PASSWORD: tpch_password
+      POSTGRES_DB: tpch
+    ports:
+      - "5432:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    restart: unless-stopped
+
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: tpch_sqlserver
+    environment:
+      ACCEPT_EULA: Y
+      MSSQL_SA_PASSWORD: "Tpch_Password123!"
+    ports:
+      - "1433:1433"
+    volumes:
+      - sql_data:/var/opt/mssql
+    restart: unless-stopped
+
+  oracle:
+    image: gvenzl/oracle-free:latest
+    container_name: tpch_oracle
+    environment:
+      ORACLE_PASSWORD: tpch_password
+      APP_USER: tpch
+      APP_USER_PASSWORD: tpch_password
+    ports:
+      - "1521:1521"
+    volumes:
+      - ora_data:/opt/oracle/oradata
+    restart: unless-stopped
+
+volumes:
+  pg_data:
+  sql_data:
+  ora_data:

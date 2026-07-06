@@ -1,0 +1,8 @@
+=== Carga Oracle: orders + lineitem ===
+Oracle: lineitem truncada.
+Oracle: orders truncada.
+Oracle: Carregando orders...
+Oracle: orders carregada em 13.88 segundos.
+Oracle: Carregando lineitem...
+Oracle: lineitem carregada em 91.32 segundos.
+=== Carga concluída ===
